@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía Tech Argentina — Cursos y Carreras 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f0e0c;
+    --paper: #f5f2ec;
+    --paper2: #eceae2;
+    --green: #1a5c2e;
+    --green-light: #d6eddb;
+    --amber: #7a4500;
+    --amber-light: #fdefd4;
+    --blue: #0d3d6e;
+    --blue-light: #d4e8f8;
+    --red: #7a1a1a;
+    --red-light: #fdd4d4;
+    --muted: #6b6860;
+    --border: #d4d0c8;
+    --accent: #1a5c2e;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 72px 24px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -120px; left: -60px;
+    width: 300px; height: 300px;
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+  .hero-inner { max-width: 760px; margin: 0 auto; position: relative; z-index: 1; }
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.4rem, 6vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 300;
+    color: rgba(255,255,255,0.6);
+  }
+  .hero-desc {
+    font-size: 15px;
+    color: rgba(255,255,255,0.55);
+    max-width: 520px;
+    line-height: 1.7;
+  }
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 28px;
+  }
+  .hero-tag {
+    font-size: 11px;
+    border: 1px solid rgba(255,255,255,0.18);
+    color: rgba(255,255,255,0.7);
+    padding: 4px 12px;
+    border-radius: 99px;
+  }
+
+  /* URGENTE BANNER */
+  .urgente-banner {
+    background: #7a1a1a;
+    color: #fff;
+    padding: 14px 24px;
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: .01em;
+  }
+  .urgente-banner strong { font-weight: 500; }
+  .urgente-banner a { color: #fdd4d4; text-decoration: underline; }
+
+  /* MAIN LAYOUT */
+  .main { max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; }
+
+  /* SECTION */
+  .section { margin-bottom: 52px; }
+  .section-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* CARDS */
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 24px;
+    margin-bottom: 12px;
+    transition: box-shadow 0.2s, transform 0.2s;
+    position: relative;
+  }
+  .card:hover {
+    box-shadow: 0 8px 32px rgba(0,0,0,0.09);
+    transform: translateY(-2px);
+  }
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .card-title {
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .card-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .card-body {
+    font-size: 14px;
+    color: #3d3b38;
+    line-height: 1.65;
+    margin-bottom: 12px;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 99px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .badge-free { background: var(--green-light); color: var(--green); }
+  .badge-paid { background: var(--amber-light); color: var(--amber); }
+  .badge-both { background: var(--blue-light); color: var(--blue); }
+  .badge-urgente { background: var(--red-light); color: var(--red); }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .tag {
+    font-size: 11px;
+    background: var(--paper2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2px 8px;
+    color: var(--muted);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--green);
+    text-decoration: none;
+    border: 1.5px solid var(--green);
+    border-radius: 8px;
+    padding: 7px 14px;
+    transition: background 0.15s, color 0.15s;
+  }
+  .btn:hover { background: var(--green); color: #fff; }
+  .btn-red { color: var(--red); border-color: var(--red); }
+  .btn-red:hover { background: var(--red); color: #fff; }
+
+  /* URGENTE card */
+  .card-urgente {
+    background: var(--red-light);
+    border-color: #f7a0a0;
+  }
+  .card-urgente .card-title { color: var(--red); }
+  .card-urgente .card-body { color: #5c1a1a; }
+  .card-urgente .card-sub { color: #9a3a3a; }
+  .card-urgente .tag { background: #fff; border-color: #f7a0a0; }
+
+  /* HIGHLIGHT card */
+  .card-highlight {
+    background: var(--green-light);
+    border-color: #a0d6a8;
+  }
+  .card-highlight .card-title { color: var(--green); }
+  .card-highlight .card-body { color: #1a3d22; }
+  .card-highlight .card-sub { color: #3a7a46; }
+  .card-highlight .tag { background: #fff; border-color: #a0d6a8; }
+  .card-highlight .btn { color: var(--green); border-color: var(--green); }
+
+  /* NOTA */
+  .nota {
+    background: var(--paper2);
+    border-left: 3px solid var(--muted);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+  .nota strong { color: var(--ink); font-weight: 500; }
+
+  /* RUTA SUGERIDA */
+  .ruta {
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 16px;
+    padding: 32px 28px;
+    margin-top: 48px;
+  }
+  .ruta h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .ruta-desc { font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 28px; }
+  .steps { display: flex; flex-direction: column; gap: 0; }
+  .step {
+    display: flex;
+    gap: 18px;
+    position: relative;
+    padding-bottom: 28px;
+  }
+  .step:last-child { padding-bottom: 0; }
+  .step-left { display: flex; flex-direction: column; align-items: center; }
+  .step-num {
+    width: 32px; height: 32px;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.7);
+    flex-shrink: 0;
+  }
+  .step-line {
+    width: 1px;
+    flex: 1;
+    background: rgba(255,255,255,0.1);
+    margin-top: 8px;
+  }
+  .step:last-child .step-line { display: none; }
+  .step-content { padding-top: 4px; }
+  .step-title { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+  .step-desc { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.6; }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 540px) {
+    .hero { padding: 48px 20px 40px; }
+    .main { padding: 32px 16px 60px; }
+    .card { padding: 18px 16px; }
+    .card-top { flex-direction: column; }
+    .ruta { padding: 24px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="urgente-banner">
+  ⚠️ <strong>¡Urgente!</strong> Codo a Codo cierra inscripción el <strong>31 de marzo de 2026</strong> &mdash;
+  <a href="https://agenciadeaprendizaje.bue.edu.ar/codo-a-codo" target="_blank">inscribirse antes que cierre →</a>
+</div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Guía de formación tech · Argentina 2026</p>
+    <h1>Estudiar programación<br><em>y ciberseguridad</em><br>sin salir de casa</h1>
+    <p class="hero-desc">Cursos gratuitos con certificado, carreras universitarias a distancia y programas del Estado. Todo 100% virtual, desde cualquier provincia.</p>
+    <div class="hero-tags">
+      <span class="hero-tag">100% virtual</span>
+      <span class="hero-tag">Certificados reconocidos</span>
+      <span class="hero-tag">Gratuito y pago</span>
+      <span class="hero-tag">Desde Córdoba</span>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+
+  <!-- URGENTE -->
+  <section class="section">
+    <div class="section-label">🚨 Inscripción cierra pronto</div>
+
+    <div class="card card-urgente">
+      <div class="card-top">
+        <div>
+          <div class="card-title">Codo a Codo — Gobierno de CABA</div>
+          <div class="card-sub">Programación Full Stack · 20 semanas · 100% virtual · Gratuito</div>
+        </div>
+        <span class="badge badge-urgente">Hasta el 31/03</span>
+      </div>
+      <div class="card-body">
+        El programa más reconocido de Argentina para aprender programación desde cero. Completamente virtual y sin costo, se puede cursar desde cualquier provincia. Otorga certificado del Ministerio de Educación porteño, reconocido por empresas del sector IT. Con base universitaria, ya se tiene ventaja enorme sobre el resto de los estudiantes.
+      </div>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">Java</span>
+        <span class="tag">PHP</span>
+        <span class="tag">React</span>
+        <span class="tag">Ciencia de datos</span>
+        <span class="tag">Testing QA</span>
+        <span class="tag">UX/UI</span>
+      </div>
+      <a class="btn btn-red" href="https://agenciadeaprendizaje.bue.edu.ar/codo-a-codo" target="_blank">
+        Inscribirse ahora →
+      </a>
+    </div>
+  </section>
+
+  <!-- CARRERAS VIRTUALES -->
+  <section class="section">
+    <div class="section-label">🎓 Carreras universitarias virtuales (1–2 años)</div>
+
+    <div class="card card-highlight">
+      <div class="card-top">
+        <div>
+          <div class="card-title">UTN — Tecnicatura en Programación a distancia</div>
+          <div class="card-sub">2 años · Asincrónica · Título universitario nacional · Inscripciones abiertas</div>
+        </div>
+        <span class="badge badge-free">Gratuita</span>
+      </div>
+      <div class="card-body">
+        La misma UTN, pero 100% a distancia y sin costo de vivienda. Puede solicitarse el reconocimiento de las materias ya cursadas, lo que puede reducir el tiempo de la carrera significativamente. El título tiene validez nacional como universitario.
+      </div>
+      <div class="tags">
+        <span class="tag">Reconocimiento de materias previas</span>
+        <span class="tag">Asincrónica</span>
+        <span class="tag">Título universitario</span>
+        <span class="tag">Sin traslado</span>
+      </div>
+      <a class="btn" href="https://www.frsn.utn.edu.ar/?page_id=5095" target="_blank">Ver carrera →</a>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <div class="card-title">Teclab — Tecnicatura Superior en Programación</div>
+          <div class="card-sub">2 años · Online con clases en vivo · Doble validez nacional · Inscripciones abiertas</div>
+        </div>
+        <span class="badge badge-paid">Pago con becas</span>
+      </div>
+      <div class="card-body">
+        Instituto técnico superior con clases en vivo y grabadas. Cubre HTML, CSS, JavaScript, SQL, Full Stack, Inteligencia Artificial y Machine Learning. Título con doble validez (Ciudad y Nación). Tiene convenios y descuentos disponibles; también se puede consultar sobre becas.
+      </div>
+      <div class="tags">
+        <span class="tag">Full Stack</span>
+        <span class="tag">IA y Machine Learning</span>
+        <span class="tag">Clases en vivo grabadas</span>
+        <span class="tag">SQL</span>
+      </div>
+      <a class="btn" href="https://teclab.edu.ar/carrera/tecnico-superior-en-programacion/" target="_blank">Ver Teclab →</a>
+    </div>
+  </section>
+
+  <!-- CIBERSEGURIDAD GRATUITA -->
+  <section class="section">
+    <div class="section-label">🔐 Ciberseguridad — Gratuito con certificado</div>
+
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <div class="card-title">Cisco Networking Academy — Analista Junior en Ciberseguridad</div>
+          <div class="card-sub">Serie de cursos progresivos · Certificado + insignia por módulo</div>
+        </div>
+        <span class="badge badge-free">Gratuito</span>
+      </div>
+      <div class="card-body">
+        Ruta completa que va de fundamentos a analista junior. Al completar todos los cursos se rinde un examen final y se obtiene el certificado de Analista Junior en Ciberseguridad. Con ese certificado se puede acceder a rendir la certificación oficial mundial CCST Cybersecurity (costo aprox. $125 USD).
+      </div>
+      <div class="tags">
+        <span class="tag">Español disponible</span>
+        <span class="tag">Progresivo</span>
+        <span class="tag">Certificado por módulo</span>
+        <span class="tag">Habilita CCST</span>
+      </div>
+      <a class="btn" href="https://www.netacad.com/es/courses/cybersecurity" target="_blank">Ver Cisco NetAcad →</a>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <div class="card-title">Palo Alto Networks — Cursos gratuitos de ciberseguridad</div>
+          <div class="card-sub">Fundamentos SOC · Seguridad en redes · A tu ritmo</div>
+        </div>
+        <span class="badge badge-free">Gratuito</span>
+      </div>
+      <div class="card-body">
+        Empresa líder mundial en seguridad informática. Ofrece cursos gratuitos en su plataforma Beacon sobre fundamentos de ciberseguridad, centros de operaciones de seguridad (SOC), seguridad en redes, amenazas en la nube y Zero Trust. Solo necesitás crear una cuenta gratuita.
+      </div>
+      <div class="tags">
+        <span class="tag">SOC</span>
+        <span class="tag">Cloud security</span>
+        <span class="tag">Zero Trust</span>
+        <span class="tag">Malware</span>
+      </div>
+      <a class="btn" href="https://www.paloaltonetworks.es/cyberpedia/free-cybersecurity-education-courses" target="_blank">Ver Palo Alto →</a>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <div class="card-title">Fortinet NSE Training — Todos los niveles</div>
+          <div class="card-sub">Desde fundamentos hasta avanzado · Certificación internacional reconocida</div>
+        </div>
+        <span class="badge badge-free">Gratuito</span>
+      </div>
+      <div class="card-body">
+        Programa gratuito completo con niveles NSE 1 al 7: desde seguridad básica hasta operaciones con IA, seguridad en la nube y Zero Trust. Los certificados NSE de Fortinet son reconocidos globalmente y permiten obtener créditos para CompTIA (CEU), lo que les da doble utilidad.
+      </div>
+      <div class="tags">
+        <span class="tag">NSE 1 al 7</span>
+        <span class="tag">IA en ciberseguridad</span>
+        <span class="tag">Cloud adaptive</span>
+        <span class="tag">Créditos CompTIA</span>
+      </div>
+      <a class="btn" href="https://www.fortinet.com/lat/training/cybersecurity-professionals" target="_blank">Ver Fortinet NSE →</a>
+    </div>
+  </section>
+
+  <!-- CIBERSEGURIDAD PAGA -->
+  <section class="section">
+    <div class="section-label">💰 Opción paga — Alto impacto en el CV</div>
+
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <div class="card-title">Google Cybersecurity Certificate — Coursera</div>
+          <div class="card-sub">6 meses · 7–10 hs/semana · Disponible en español · Prepara para CompTIA Security+</div>
+        </div>
+        <span class="badge badge-paid">~$49 USD/mes</span>
+      </div>
+      <div class="card-body">
+        El certificado de ciberseguridad más reconocido a nivel mundial para perfiles entry-level. Cubre herramientas SIEM, Linux, Python, SQL y respuesta a incidentes. Incluye descuento para rendir CompTIA Security+. <strong>Importante:</strong> existe la opción de solicitar ayuda financiera (Financial Aid) directamente en Coursera, que suele aprobarse para situaciones económicas complicadas.
+      </div>
+      <div class="tags">
+        <span class="tag">Splunk</span>
+        <span class="tag">Linux</span>
+        <span class="tag">Python</span>
+        <span class="tag">SQL</span>
+        <span class="tag">Financial Aid disponible</span>
+        <span class="tag">Español</span>
+      </div>
+      <a class="btn" href="https://www.coursera.org/professional-certificates/google-cybersecurity" target="_blank">Ver en Coursera →</a>
+    </div>
+  </section>
+
+  <!-- ARGENTINA PROGRAMA -->
+  <section class="section">
+    <div class="section-label">🇦🇷 Argentina Programa 4.0 — Del Gobierno Nacional</div>
+
+    <div class="card card-highlight">
+      <div class="card-top">
+        <div>
+          <div class="card-title">Argentina Programa 4.0 — Trayectos en tecnología</div>
+          <div class="card-sub">4,5 a 8 meses · Virtual · Certificado del Ministerio de Economía</div>
+        </div>
+        <span class="badge badge-free">Gratuito</span>
+      </div>
+      <div class="card-body">
+        Programa nacional con múltiples trayectos según el área de interés: Desarrollo web (PHP + PostgreSQL, 6 meses), Machine Learning (6 meses) y Programación general (8 meses). El certificado está avalado por el Ministerio de Economía de la Nación, con reconocimiento en el mercado laboral IT argentino.
+      </div>
+      <div class="tags">
+        <span class="tag">Desarrollo web</span>
+        <span class="tag">Machine Learning</span>
+        <span class="tag">PHP + PostgreSQL</span>
+        <span class="tag">100% virtual</span>
+        <span class="tag">Certificado nacional</span>
+      </div>
+      <a class="btn" href="https://www.argentina.gob.ar/economia/conocimiento/argentina-programa/programacion" target="_blank">Ver Argentina Programa →</a>
+    </div>
+  </section>
+
+  <!-- NOTA FINANCIAL AID -->
+  <div class="nota">
+    💡 <strong>Tip sobre Financial Aid en Coursera:</strong> Para solicitar ayuda financiera en cualquier curso de Coursera, hay que hacer clic en "Ayuda financiera disponible" debajo del botón de inscripción, completar un formulario explicando la situación económica y por qué se quiere tomar el curso. Suelen aprobarlos dentro de los 15 días y el acceso es exactamente igual al pago.
+  </div>
+
+  <!-- RUTA SUGERIDA -->
+  <div class="ruta">
+    <h2>Ruta sugerida paso a paso</h2>
+    <p class="ruta-desc">Para alguien con 2 años de base universitaria en Córdoba</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-left">
+          <div class="step-num">1</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content">
+          <div class="step-title">Ahora mismo — Inscribirse a Codo a Codo</div>
+          <div class="step-desc">Cierra el 31 de marzo. Es gratuito, virtual y suma un certificado reconocido. Con base universitaria previa, el ritmo del curso va a sentirse cómodo.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-left">
+          <div class="step-num">2</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content">
+          <div class="step-title">En paralelo — Cursos gratuitos de Cisco o Fortinet</div>
+          <div class="step-desc">Si hay interés en ciberseguridad, los cursos de Cisco NetAcad o Fortinet NSE se pueden hacer al propio ritmo y no interfieren con otros estudios. Suman certificados internacionales al CV.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-left">
+          <div class="step-num">3</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content">
+          <div class="step-title">A mediano plazo — UTN a distancia con reconocimiento de materias</div>
+          <div class="step-desc">Inscribirse a la Tecnicatura UTN a distancia y pedir el reconocimiento de las materias ya cursadas en la UTN presencial y en Cs. de la Computación. El título universitario abre puertas que los certificados solos no abren.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-left">
+          <div class="step-num">4</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content">
+          <div class="step-title">Cuando haya estabilidad económica — Google Certificate + CompTIA</div>
+          <div class="step-desc">Si la meta es ciberseguridad, el Google Cybersecurity Certificate + el examen CompTIA Security+ es la combinación que más pesa en las ofertas laborales de empresas internacionales con pago en dólares.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  Guía armada con ❤️ para ayudar a seguir estudiando sin importar dónde · Actualizada marzo 2026
+</footer>
+
+</body>
+</html>
